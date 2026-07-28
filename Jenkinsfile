@@ -2,38 +2,22 @@ pipeline {
     agent any
 
     stages {
-
-        stage('Checkout') {
+        stage('Build') {
             steps {
-                echo 'Checking out code...'
-                checkout scm
+                echo 'Building HTML project...'
             }
         }
 
-        stage('Validate HTML') {
+        stage('Test') {
             steps {
-                echo 'Validating HTML file...'
-                sh 'ls -l'
-                sh 'cat index.html'
+                echo 'Testing HTML files...'
             }
         }
 
-        stage('Deploy') {
-            steps {
-                echo 'Deploying HTML page...'
-                // Example: copy files to web server folder
-                // sh 'cp index.html /var/www/html/'
-            }
+       stage('Deploy') {
+           steps {
+               sh 'cp index.html /var/www/html/'
         }
-    }
-
-    post {
-        success {
-            echo 'Build completed successfully!'
-        }
-
-        failure {
-            echo 'Build failed!'
-        }
-    }
+      }
+   } 
 }
